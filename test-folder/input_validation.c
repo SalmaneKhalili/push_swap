@@ -6,7 +6,7 @@
 /*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:01:42 by brancari          #+#    #+#             */
-/*   Updated: 2026/12/08 11:54:09 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/09 09:50:11 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static  int valid_number(char *s)
     if (!s || s[0] == '\0')
         return (0);
     i = 0;
-    if (s[i] == '-')
+    if (s[i] == '-' || s[i] == '+')
     {
         i++;
         if (s[i] == '\0')
@@ -70,6 +70,21 @@ static int  valid_flag(char *flag)
             return (1);
 }
 
+static int flags_count(char **flags)
+{
+	int	i;
+	int	count;
+
+	i = 0;
+	int count ;
+	while (flags[i] != NULL)
+	{
+		i++;
+		count++;
+	}
+	return (count);
+}
+
 int	valid_input(t_input *arg)
 {
 	int	i;
@@ -77,12 +92,16 @@ int	valid_input(t_input *arg)
     if (!arg || !arg->digits || !arg->digits[0])
         return (-1);
 	i = 0;
+	if (flags_count(arg->flags) > 2)
+		return (-1);
     while (arg->flags && arg->flags[i] != NULL)
     {
         if (valid_flag(arg->flags[i]))
                 return (-1);
         i++;
     }
+	if (ft_strcmp(flags[0],flags[1]) == 0)
+		return (-1);
     i = 0;
     while (arg->digits[i] != NULL)
     {
