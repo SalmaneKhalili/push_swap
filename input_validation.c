@@ -6,18 +6,12 @@
 /*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:01:42 by brancari          #+#    #+#             */
-/*   Updated: 2026/12/09 09:50:11 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:14:57 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "input_validation.h"
 #include "parser.h"
-#include "libft.h"
-
-//  typedef struct s_input
-// {
-//     char    **flags;
-//     char    **digits;
-// }            t_input;
 
 int	is_sorted(char **nums)
 {
