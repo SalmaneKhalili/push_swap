@@ -59,10 +59,15 @@ static  int valid_number(char *s)
 
 static int  valid_flag(char *flag)
 {                    
-       return (ft_strcmp(flag, "--simple") == 0 
+       if (ft_strcmp(flag, "--simple") == 0 
 			||  ft_strcmp(flag, "--medium") == 0
 			||  ft_strcmp(flag, "--complex") == 0
-			||  ft_strcmp(flag, "--adaptive") == 0);
+			||  ft_strcmp(flag, "--adaptive") == 0
+            ||  ft_strcmp(flag, "--bench") == 0)
+            {
+                return (0);
+            }
+            return (1);
 }
 
 int	valid_input(t_input *arg)
@@ -74,8 +79,7 @@ int	valid_input(t_input *arg)
 	i = 0;
     while (arg->flags && arg->flags[i] != NULL)
     {
-        if (ft_strcmp(arg->flags[i], "--bench") != 0
-                && !valid_flag(arg->flags[i]))
+        if (valid_flag(arg->flags[i]))
                 return (-1);
         i++;
     }
