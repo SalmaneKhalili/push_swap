@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 13:46:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/09 11:28:37 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/09 11:46:43 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ static t_count	count_words(char *str)
 	int				i;
 
 	i = 0;
+	count = (t_count){0};
 	while (str[i])
 	{
 		while (str[i] == ' ')
