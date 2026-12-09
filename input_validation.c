@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
- #include "push_swap.h"
-
+#include "parser.h"
+#include "libft.h"
 
 //  typedef struct s_input
 // {
@@ -76,7 +76,7 @@ static int flags_count(char **flags)
 	int	count;
 
 	i = 0;
-	int count ;
+	count = 0;
 	while (flags[i] != NULL)
 	{
 		i++;
@@ -94,13 +94,13 @@ int	valid_input(t_input *arg)
 	i = 0;
 	if (flags_count(arg->flags) > 2)
 		return (-1);
-    while (arg->flags && arg->flags[i] != NULL)
+    while (arg->flags != NULL && arg->flags[i] != NULL)
     {
         if (valid_flag(arg->flags[i]))
                 return (-1);
         i++;
     }
-	if (ft_strcmp(flags[0],flags[1]) == 0)
+	if (flags_count(arg->flags) == 2 && ft_strcmp(arg->flags[0],arg->flags[1]) == 0)
 		return (-1);
     i = 0;
     while (arg->digits[i] != NULL)
