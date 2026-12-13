@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:58:43 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/12 10:39:35 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:42:34 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,4 +40,20 @@ void	push(t_stack *prmry, t_stack *scdry, char id, t_bench *stats)
 	else
 		stats->pb++;
 	ft_printf("p%c\n", id);
+}
+
+void	swap(t_stack *stck, char id, t_bench *stats)
+{
+	int *tmp;
+
+	if (stck->size < 2)
+		return ;
+	tmp = stck->value;
+	stck->value = stck->next->value;
+	stck->next->value = tmp;
+	if (id == 'a')
+		stats->sa++;
+	else
+		stats->sb++;
+	ft_printf("s%c\n",id);
 }
