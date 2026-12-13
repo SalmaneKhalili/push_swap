@@ -48,12 +48,28 @@ void	swap(t_stack *stck, char id, t_bench *stats)
 
 	if (stck->size < 2)
 		return ;
-	tmp = stck->value;
-	stck->value = stck->next->value;
-	stck->next->value = tmp;
+	tmp = stck->top->value;
+	stck->top->value = stck->top->next->value;
+	stck->top->next->value = tmp;
 	if (id == 'a')
 		stats->sa++;
 	else
 		stats->sb++;
 	ft_printf("s%c\n",id);
+}
+
+void	rotate(t_stack *stck, char id, t_bench *stats)
+{
+	int *tmp;
+
+	if (stck->size < 2)
+		return ;
+	tmp = stck->top->value;
+	stck->top->value = stck->bottom->value;
+	stck->bottom->value = tmp;
+	if (id == 'a')
+		stats->ra++;
+	else
+		stats->rb++;
+	ft_printf("r%c\n",id);
 }
