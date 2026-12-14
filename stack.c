@@ -73,3 +73,19 @@ void	rotate(t_stack *stck, char id, t_bench *stats)
 		stats->rb++;
 	ft_printf("r%c\n",id);
 }
+
+void	reverse_rotate(t_stack *stck, char id, t_bench *stats)
+{
+	int *tmp;
+
+	if (stck->size < 2)
+		return ;
+	tmp = stck->bottom->value;
+	stck->bottom->value = stck->top->value;
+	stck->top->value = tmp;
+	if (id == 'a')
+		stats->rra++;
+	else
+		stats->rrb++;
+	ft_printf("rr%c\n",id);
+}
