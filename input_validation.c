@@ -9,81 +9,89 @@
 /*   Updated: 2026/12/13 13:40:03 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "input_validation.h"
 #include "libft.h"
 #include "parser.h"
 
-int	is_sorted(char **nums)
+
+static int	valid_number(char **s)
 {
 	int	i;
+	int	j;
 
-	if (!nums)
-		return (1);
 	i = 0;
-	while (nums[i] != NULL && nums[i + 1] != NULL)
+	while (s[i] != NULL)
 	{
-		if (ft_atoi(nums[i]) > ft_atoi(nums[i + 1]))
+		if (s[i][0] == '\0')
 			return (0);
+		j = 0;
+		if (s[i][j] == '-' || s[i][j] == '+')
+			j++;
+		if (s[i][j] == '\0')
+			return (0);
+		while (s[i][j])
+		{
+			if (!ft_isdigit(s[i][j]))
+				return (0);
+			j++;
+		}
 		i++;
 	}
 	return (1);
 }
 
-static int	valid_number(char *s)
+static int	is_algo(char *flag)
 {
-	int	i;
-
-	if (!s || s[0] == '\0')
-		return (0);
-	i = 0;
-	if (s[i] == '-' || s[i] == '+')
-	{
-		i++;
-		if (s[i] == '\0')
-			return (0);
-	}
-	while (s[i])
-	{
-		if (!ft_isdigit(s[i]))
-			return (0);
-		i++;
-	}
-	return (1);
+	return (ft_strcmp(flag, "--simple") == 0
+		|| ft_strcmp(flag, "--medium") == 0
+		|| ft_strcmp(flag, "--complex") == 0
+		|| ft_strcmp(flag, "--adaptive") == 0);
 }
 
-static int	valid_flag(char *flag)
+static int	flags_count(char **flags)
 {
-	if (ft_strcmp(flag, "--simple") == 0 || ft_strcmp(flag, "--medium") == 0
-		|| ft_strcmp(flag, "--complex") == 0 || ft_strcmp(flag,
-			"--adaptive") == 0 || ft_strcmp(flag, "--bench") == 0)
+	int	count;
+
+	count = 0;
+	while (flags[count] != NULL)
+		count++;
+	return (count);
+}
+
+static int	check_flags(char **flags)
+{
+	int	i;
+	int	algos;
+    int count;
+
+    count = flags_count(flags);
+	if (count > 2)
+		return (-1);
+	if (count == 2 && ft_strcmp(flags[0], flags[1]) == 0)
+		return (-1);
+	i = 0;
+	algos = 0;
+	while (flags[i] != NULL)
 	{
-		return (0);
+		if (is_algo(flags[i]))
+			algos++;
+		else if (ft_strcmp("--bench", flags[i]) != 0)
+			return (-1);
+		i++;
 	}
-	return (1);
+	if (algos > 1)
+		return (-1);
+	return (0);
 }
 
 int	valid_input(t_input *arg)
 {
-	int	i;
-
 	if (!arg || !arg->digits || !arg->digits[0])
 		return (-1);
-	i = 0;
-	while (arg->flags && arg->flags[i])
-	{
-		if (valid_flag(arg->flags[i]))
-			return (-1);
-		i++;
-	}
-	if (i > 2 || (i == 2 && !ft_strcmp(arg->flags[0], arg->flags[1])))
+	if (arg->flags && check_flags(arg->flags) == -1)
 		return (-1);
-	i = -1;
-	while (arg->digits[++i])
-	{
-		if (!valid_number(arg->digits[i]))
-			return (-1);
-	}
+	if (!valid_number(arg->digits))
+		return (-1);
 	if (is_sorted(arg->digits))
 		return (0);
 	return (2);
