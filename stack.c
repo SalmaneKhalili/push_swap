@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:58:43 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/15 10:25:56 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:04:49 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static void	set_value(t_stack *stack, int *value)
 	stack->size++;
 }
 
-void	push(t_stack *prmry, t_stack *scdry, char id, t_bench *stats)
+void	push(t_stack *prmry, t_stack *scdry, char *id, t_bench *stats)
 {
 	int	*tmp;
 
@@ -35,14 +35,15 @@ void	push(t_stack *prmry, t_stack *scdry, char id, t_bench *stats)
 	if (prmry->size == 0)
 		prmry->bottom = prmry->top;
 	set_value(scdry, tmp);
-	if (id == 'a')
+	if (ft_strcmp(id, "a") == 0)
 		stats->pa++;
-	else
+	else if (ft_strcmp(id , "b") == 0)
 		stats->pb++;
-	ft_printf("p%c\n", id);
+	if (ft_strcmp(id , "ppp") != 0)
+		ft_printf("p%s\n", id);
 }
 
-void	swap(t_stack *stck, char id, t_bench *stats)
+void	swap(t_stack *stck, char *id, t_bench *stats)
 {
 	int *tmp;
 
@@ -51,14 +52,15 @@ void	swap(t_stack *stck, char id, t_bench *stats)
 	tmp = stck->top->value;
 	stck->top->value = stck->top->previous->value;
 	stck-> top->previous->value = tmp;
-	if (id == 'a')
+	if (ft_strcmp(id, "a") == 0)
 		stats->sa++;
-	else
+	else if (ft_strcmp(id, "b") == 0)
 		stats->sb++;
-	ft_printf("s%c\n",id);
+	if (ft_strcmp(id, "sss") != 0)
+		ft_printf("s%s\n",id);
 }
 
-void	rotate(t_stack *stck, char id, t_bench *stats)
+void	rotate(t_stack *stck, char *id, t_bench *stats)
 {
 	t_node	*tmp;
 	int		*tmp_val;
@@ -73,14 +75,15 @@ void	rotate(t_stack *stck, char id, t_bench *stats)
 		tmp->previous->value = tmp_val;
 		tmp = tmp->previous;
 	}
-	if (id == 'a')
+	if (ft_strcmp(id, "a") == 0)
 		stats->ra++;
-	else 
+	else if (ft_strcmp(id, "b") == 0) 
 		stats->rb++;
-	ft_printf("r%c\n",id);
+	if (ft_strcmp(id, "rrr") != 0)
+		ft_printf("r%s\n",id);
 }
 
-void	reverse_rotate(t_stack *stck, char id, t_bench *stats)
+void	reverse_rotate(t_stack *stck, char *id, t_bench *stats)
 {
 	int		*tmp_val;
 	t_node	*tmp;
@@ -95,9 +98,10 @@ void	reverse_rotate(t_stack *stck, char id, t_bench *stats)
 		tmp->next->value = tmp_val;
 		tmp = tmp->next;
 	}
-	if (id == 'a')
+	if (ft_strcmp(id , "a") == 0)
 		stats->rra++;
-	else
+	else if (ft_strcmp(id , "b") == 0)
 		stats->rrb++;
-	ft_printf("rr%c\n",id);
+	if (ft_strcmp(id,"rrr") != 0)
+		ft_printf("rr%s\n",id);
 }

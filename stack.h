@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:52:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/12 08:58:36 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:05:46 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,10 @@ typedef struct s_bench
 	int				rrb;
 	int				rrr;
 }					t_bench;
-void				push(t_stack *prmry, t_stack *scdry, char id,
+void				push(t_stack *prmry, t_stack *scdry, char *id,
 						t_bench *stats);
-void				swap(t_stack *stck, char id, t_bench *stats);
-void				rotate(t_stack *stck, char id, t_bench *stats);
-void				reverse_rotate(t_stack *stck, char id, t_bench *stats);
+void				swap(t_stack *stck, char *id, t_bench *stats);
+void				rotate(t_stack *stck, char *id, t_bench *stats);
+void				reverse_rotate(t_stack *stck, char *id, t_bench *stats);
 
 #endif
