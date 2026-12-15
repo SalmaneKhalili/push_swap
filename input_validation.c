@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "input_validation.h"
-#include "parser.h"
 
 
 static int	valid_number(char **s)
