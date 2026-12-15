@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:58:43 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/13 11:42:34 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/15 10:25:56 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,8 @@ void	swap(t_stack *stck, char id, t_bench *stats)
 	if (stck->size < 2)
 		return ;
 	tmp = stck->top->value;
-	stck->top->value = stck->top->next->value;
-	stck->top->next->value = tmp;
+	stck->top->value = stck->top->previous->value;
+	stck-> top->previous->value = tmp;
 	if (id == 'a')
 		stats->sa++;
 	else
@@ -60,29 +60,41 @@ void	swap(t_stack *stck, char id, t_bench *stats)
 
 void	rotate(t_stack *stck, char id, t_bench *stats)
 {
-	int *tmp;
+	t_node	*tmp;
+	int		*tmp_val;
 
 	if (stck->size < 2)
 		return ;
-	tmp = stck->top->value;
-	stck->top->value = stck->bottom->value;
-	stck->bottom->value = tmp;
+	tmp = stck->top;
+	while (tmp != stck->bottom)
+	{
+		tmp_val = tmp->value;
+		tmp->value = tmp->previous->value;
+		tmp->previous->value = tmp_val;
+		tmp = tmp->previous;
+	}
 	if (id == 'a')
 		stats->ra++;
-	else
+	else 
 		stats->rb++;
 	ft_printf("r%c\n",id);
 }
 
 void	reverse_rotate(t_stack *stck, char id, t_bench *stats)
 {
-	int *tmp;
-
+	int		*tmp_val;
+	t_node	*tmp;
+	
 	if (stck->size < 2)
 		return ;
-	tmp = stck->bottom->value;
-	stck->bottom->value = stck->top->value;
-	stck->top->value = tmp;
+	tmp = stck->bottom;
+	while (tmp != stck->top)
+	{
+		tmp_val = tmp->value;
+		tmp->value = tmp->next->value;
+		tmp->next->value = tmp_val;
+		tmp = tmp->next;
+	}
 	if (id == 'a')
 		stats->rra++;
 	else
