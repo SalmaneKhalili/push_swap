@@ -1,20 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isdigit.c                                       :+:      :+:    :+:   */
+/*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/13 10:42:46 by brancari          #+#    #+#             */
-/*   Updated: 2026/10/22 09:29:19 by brancari         ###   ########.fr       */
+/*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
+/*   Updated: 2026/12/13 23:45:00 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "stack.h"
 
-int	ft_isdigit(int c)
+void	medium_sort(t_stack *a, t_stack *b, t_bench *stats)
 {
-	if (c >= '0' && c <= '9')
-		return (1);
-	return (0);
+	(void)a;
+	(void)b;
+	stats->name = "Medium";
+	stats->complexity = "O(n sqrt n)";
 }

@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:52:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/15 13:05:46 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/13 21:29:12 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 # define STACK_H
 
 # include "libft.h"
+# include "parser.h"
+
 typedef struct s_node
 {
 	struct s_node	*next;
@@ -39,11 +41,23 @@ typedef struct s_bench
 	int				rra;
 	int				rrb;
 	int				rrr;
+	double			disorder;
+	char			*name;
+	char			*complexity;
 }					t_bench;
-void				push(t_stack *prmry, t_stack *scdry, char *id,
+
+int					init_stacks(t_stack *a, t_stack *b, t_input *input);
+void				free_stack(t_stack *stack);
+void				push(t_stack *prmry, t_stack *scdry, char id,
 						t_bench *stats);
-void				swap(t_stack *stck, char *id, t_bench *stats);
-void				rotate(t_stack *stck, char *id, t_bench *stats);
-void				reverse_rotate(t_stack *stck, char *id, t_bench *stats);
+void				swap(t_stack *stck, char id, t_bench *stats);
+void				rotate(t_stack *stck, char id, t_bench *stats);
+void				reverse_rotate(t_stack *stck, char id, t_bench *stats);
+void				simple_sort(t_stack *a, t_stack *b, t_bench *stats);
+void				medium_sort(t_stack *a, t_stack *b, t_bench *stats);
+void				complex_sort(t_stack *a, t_stack *b, t_bench *stats);
+void				adaptive_sort(t_stack *a, t_stack *b, t_bench *stats);
+double				compute_disorder(t_stack *a);
+void				print_bench(t_bench *stats);
 
 #endif
