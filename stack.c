@@ -37,10 +37,9 @@ void	push(t_stack *prmry, t_stack *scdry, char *id, t_bench *stats)
 	set_value(scdry, tmp);
 	if (ft_strcmp(id, "a") == 0)
 		stats->pa++;
-	else if (ft_strcmp(id , "b") == 0)
+	else
 		stats->pb++;
-	if (ft_strcmp(id , "ppp") != 0)
-		ft_printf("p%s\n", id);
+	ft_printf("p%s\n", id);
 }
 
 void	swap(t_stack *stck, char *id, t_bench *stats)
@@ -56,7 +55,7 @@ void	swap(t_stack *stck, char *id, t_bench *stats)
 		stats->sa++;
 	else if (ft_strcmp(id, "b") == 0)
 		stats->sb++;
-	if (ft_strcmp(id, "sss") != 0)
+	if (ft_strcmp(id, "ss") != 0)
 		ft_printf("s%s\n",id);
 }
 
@@ -79,7 +78,7 @@ void	rotate(t_stack *stck, char *id, t_bench *stats)
 		stats->ra++;
 	else if (ft_strcmp(id, "b") == 0) 
 		stats->rb++;
-	if (ft_strcmp(id, "rrr") != 0)
+	if (ft_strcmp(id, "rr") != 0)
 		ft_printf("r%s\n",id);
 }
 
