@@ -6,7 +6,7 @@
 /*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:01:42 by brancari          #+#    #+#             */
-/*   Updated: 2026/12/09 16:14:57 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:01:31 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "input_validation.h"
@@ -24,7 +24,11 @@ static int	valid_number(char **s)
 		if (s[i][0] == '\0')
 			return (0);
 		j = 0;
-		while (s[i][j] != '\0')
+		if (s[i][j] == '-' || s[i][j] == '+')
+			j++;
+		if (s[i][j] == '\0')
+			return (0);
+		while (s[i][j])
 		{
 			if (!ft_isdigit(s[i][j]))
 				return (0);
