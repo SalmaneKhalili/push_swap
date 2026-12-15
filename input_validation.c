@@ -6,104 +6,92 @@
 /*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:01:42 by brancari          #+#    #+#             */
-/*   Updated: 2026/12/09 16:14:57 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:01:31 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "input_validation.h"
 #include "parser.h"
 
-int	is_sorted(char **nums)
+
+static int	valid_number(char **s)
 {
 	int	i;
+	int	j;
 
-    if (!nums)
-        return (1);
 	i = 0;
-	while (nums[i] != NULL && nums[i + 1] != NULL)
+	while (s[i] != NULL)
 	{
-		if (ft_atoi(nums[i]) > ft_atoi(nums[i + 1]))
+		if (s[i][0] == '\0')
 			return (0);
+		j = 0;
+		if (s[i][j] == '-' || s[i][j] == '+')
+			j++;
+		if (s[i][j] == '\0')
+			return (0);
+		while (s[i][j])
+		{
+			if (!ft_isdigit(s[i][j]))
+				return (0);
+			j++;
+		}
 		i++;
 	}
 	return (1);
 }
 
-static  int valid_number(char *s)
+static int	is_algo(char *flag)
 {
-    int i;
-
-    if (!s || s[0] == '\0')
-        return (0);
-    i = 0;
-    if (s[i] == '-' || s[i] == '+')
-    {
-        i++;
-        if (s[i] == '\0')
-            return (0);
-    }
-    while (s[i])
-    {
-        if (!ft_isdigit(s[i]))
-            return (0);
-        i++;
-    }
-    return (1);
+	return (ft_strcmp(flag, "--simple") == 0
+		|| ft_strcmp(flag, "--medium") == 0
+		|| ft_strcmp(flag, "--complex") == 0
+		|| ft_strcmp(flag, "--adaptive") == 0);
 }
 
-static int  valid_flag(char *flag)
-{                    
-       if (ft_strcmp(flag, "--simple") == 0 
-			||  ft_strcmp(flag, "--medium") == 0
-			||  ft_strcmp(flag, "--complex") == 0
-			||  ft_strcmp(flag, "--adaptive") == 0
-            ||  ft_strcmp(flag, "--bench") == 0)
-            {
-                return (0);
-            }
-            return (1);
-}
-
-static int flags_count(char **flags)
+static int	flags_count(char **flags)
 {
-	int	i;
 	int	count;
 
-	i = 0;
 	count = 0;
+	while (flags[count] != NULL)
+		count++;
+	return (count);
+}
+
+static int	check_flags(char **flags)
+{
+	int	i;
+	int	algos;
+    int count;
+
+    count = flags_count(flags);
+	if (count > 2)
+		return (-1);
+	if (count == 2 && ft_strcmp(flags[0], flags[1]) == 0)
+		return (-1);
+	i = 0;
+	algos = 0;
 	while (flags[i] != NULL)
 	{
+		if (is_algo(flags[i]))
+			algos++;
+		else if (ft_strcmp("--bench", flags[i]) != 0)
+			return (-1);
 		i++;
-		count++;
 	}
-	return (count);
+	if (algos > 1)
+		return (-1);
+	return (0);
 }
 
 int	valid_input(t_input *arg)
 {
-	int	i;
-
-    if (!arg || !arg->digits || !arg->digits[0])
-        return (-1);
-	i = 0;
-	if (flags_count(arg->flags) > 2)
+	if (!arg || !arg->digits || !arg->digits[0])
 		return (-1);
-    while (arg->flags != NULL && arg->flags[i] != NULL)
-    {
-        if (valid_flag(arg->flags[i]))
-                return (-1);
-        i++;
-    }
-	if (flags_count(arg->flags) == 2 && ft_strcmp(arg->flags[0],arg->flags[1]) == 0)
+	if (arg->flags && check_flags(arg->flags) == -1)
 		return (-1);
-    i = 0;
-    while (arg->digits[i] != NULL)
-    {
-        if (!valid_number(arg->digits[i]))
-            return (-1);
-        i++;
-    }
-    if (is_sorted(arg->digits))
-        return (0);
+	if (!valid_number(arg->digits))
+		return (-1);
+	if (is_sorted(arg->digits))
+		return (0);
 	return (2);
 }
