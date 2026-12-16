@@ -1,27 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_bzero.c                                         :+:      :+:    :+:   */
+/*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/17 09:34:57 by brancari          #+#    #+#             */
-/*   Updated: 2026/10/20 13:56:15 by brancari         ###   ########.fr       */
+/*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
+/*   Updated: 2026/12/13 23:45:00 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "stack.h"
 
-void	ft_bzero(void *s, size_t n)
+void	medium_sort(t_stack *a, t_stack *b, t_bench *stats)
 {
-	size_t			i;
-	unsigned char	*s2;
-
-	s2 = (unsigned char *)s;
-	i = 0;
-	while (i < n)
-	{
-		s2[i] = '\0';
-		i++;
-	}
+	(void)a;
+	(void)b;
+	stats->name = "Medium";
+	stats->complexity = "O(n sqrt n)";
 }
