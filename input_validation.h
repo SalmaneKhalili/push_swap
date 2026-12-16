@@ -15,6 +15,12 @@
 
 # include "parser.h"
 
+#include "parser.h"
+
 int	valid_input(t_input *arg);
+int	ft_strcmp(char *s1, char *s2);
+int	ft_atoi(const char *nptr);
+int	ft_isdigit(char c);
+int	is_sorted(char **nums);
 
 #endif
