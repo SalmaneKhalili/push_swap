@@ -6,7 +6,7 @@
 /*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:01:42 by brancari          #+#    #+#             */
-/*   Updated: 2026/12/13 13:40:03 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:09:09 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "input_validation.h"
@@ -89,6 +89,8 @@ int	valid_input(t_input *arg)
 	if (!arg || !arg->digits || !arg->digits[0])
 		return (-1);
 	if (arg->flags && check_flags(arg->flags) == -1)
+		return (-1);
+	if (is_dup(arg->digits) == -1)
 		return (-1);
 	if (!valid_number(arg->digits))
 		return (-1);

@@ -1,50 +1,11 @@
 
 #include "input_validation.h"
 
-int ft_strcmp(char *s1, char *s2)
-{
-    int i = 0;
-    while (s1[i] && s2[i] && s1[i] == s2[i])
-    {
-        i++;
-    }
-    return (s1[i] - s2[i]);
-}
-
-int	ft_isdigit(char c)
+int	ft_isdigit(int c)
 {
 	if (c >= '0' && c <= '9')
 		return (1);
 	return (0);
-}
-
-int	ft_atoi(const char *nptr)
-{
-	int		sign;
-	long	res;
-	int		i;
-
-	i = 0;
-	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == ' ')
-	{
-		i++;
-	}
-	sign = 1;
-	if (nptr[i] == '-' || nptr[i] == '+')
-	{
-		if (nptr[i] == '-')
-		{
-			sign = -1;
-		}
-		i++;
-	}
-	res = 0;
-	while (nptr[i] >= '0' && nptr[i] <= '9')
-	{
-		res = res * 10 + nptr[i] - '0';
-		i++;
-	}
-	return (res * sign);
 }
 
 int	is_sorted(char **nums)
@@ -58,6 +19,26 @@ int	is_sorted(char **nums)
 	{
 		if (ft_atoi(nums[i]) > ft_atoi(nums[i + 1]))
 			return (0);
+		i++;
+	}
+	return (1);
+}
+
+int	is_dup(char **nums)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (nums[i])
+	{
+		j = i + 1;
+		while (nums[j] != NULL)
+		{
+			if (ft_strcmp(nums[j],nums[i]) == 0)
+				return (-1);
+			j++;
+		}
 		i++;
 	}
 	return (1);
