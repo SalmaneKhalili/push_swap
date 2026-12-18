@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:58:43 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/15 13:04:49 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:47:31 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,16 @@
 
 static void	set_value(t_stack *stack, int *value)
 {
-	if (stack->size == 0)
-		stack->bottom = stack->top;
-	else
+	if (!stack || !stack->top)
+		return ;
+	if (stack->size > 0)
+	{
+		if (!stack->top->next)
+			return ;
 		stack->top = stack->top->next;
+	}
+	else
+		stack->bottom = stack->top;
 	stack->top->value = value;
 	stack->size++;
 }
@@ -26,19 +32,23 @@ void	push(t_stack *prmry, t_stack *scdry, char *id, t_bench *stats)
 {
 	int	*tmp;
 
-	if (prmry->size == 0)
+	if (!prmry || !scdry || prmry->size == 0 || !prmry->top)
 		return ;
 	tmp = prmry->top->value;
 	prmry->top->value = NULL;
-	prmry->top = prmry->top->previous;
+	if (prmry->size > 1 && prmry->top->previous)
+		prmry->top = prmry->top->previous;
 	prmry->size--;
 	if (prmry->size == 0)
 		prmry->bottom = prmry->top;
 	set_value(scdry, tmp);
-	if (ft_strcmp(id, "a") == 0)
-		stats->pa++;
-	else
-		stats->pb++;
+	if (stats)
+	{
+		if (ft_strcmp(id, "a") == 0)
+			stats->pa++;
+		else if (ft_strcmp(id, "b") == 0)
+			stats->pb++;
+	}
 	ft_printf("p%s\n", id);
 }
 

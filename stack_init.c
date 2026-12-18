@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:05:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/13 21:28:23 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:43:44 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ static int	build_stack(t_stack *stack, int size)
 	}
 	if (stack->bottom)
 	{
-		stack->bottom->previous = stack->bottom;
+		stack->bottom->previous = NULL;
 		stack->top = stack->bottom;
 	}
 	return (0);
