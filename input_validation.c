@@ -13,7 +13,6 @@
 #include "libft.h"
 #include "parser.h"
 
-
 static int	valid_number(char **s)
 {
 	int	i;
@@ -42,10 +41,9 @@ static int	valid_number(char **s)
 
 static int	is_algo(char *flag)
 {
-	return (ft_strcmp(flag, "--simple") == 0
-		|| ft_strcmp(flag, "--medium") == 0
-		|| ft_strcmp(flag, "--complex") == 0
-		|| ft_strcmp(flag, "--adaptive") == 0);
+	return (ft_strcmp(flag, "--simple") == 0 || ft_strcmp(flag, "--medium") == 0
+		|| ft_strcmp(flag, "--complex") == 0 || ft_strcmp(flag,
+			"--adaptive") == 0);
 }
 
 static int	flags_count(char **flags)
@@ -62,9 +60,9 @@ static int	check_flags(char **flags)
 {
 	int	i;
 	int	algos;
-    int count;
+	int	count;
 
-    count = flags_count(flags);
+	count = flags_count(flags);
 	if (count > 2)
 		return (-1);
 	if (count == 2 && ft_strcmp(flags[0], flags[1]) == 0)

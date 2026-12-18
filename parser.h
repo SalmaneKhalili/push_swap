@@ -6,14 +6,15 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:12:17 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/13 11:44:06 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/16 09:19:39 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSER_H
-# include "stdlib.h"
 # define PARSER_H
 
+# include "libft.h"
+# include "stdlib.h"
 typedef struct s_count
 {
 	int		flag_count;
