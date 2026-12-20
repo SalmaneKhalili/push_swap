@@ -6,13 +6,11 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 21:10:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/13 23:30:00 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/20 13:11:23 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include "parser.h"
-#include <stdlib.h>
+#include "stack.h"
 
 /*
  * Reads the parsed flags and turns the ones that are present into

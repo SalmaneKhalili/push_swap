@@ -6,13 +6,11 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:05:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/18 13:22:33 by salmane          ###   ########.fr       */
+/*   Updated: 2026/12/20 13:04:02 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "input_validation.h"
 #include "stack.h"
-#include <stdlib.h>
 
 static t_node	*add_node(t_stack *stack)
 {

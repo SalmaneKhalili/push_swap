@@ -6,12 +6,11 @@
 /*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:01:42 by brancari          #+#    #+#             */
-/*   Updated: 2026/12/13 13:40:03 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/20 13:11:12 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "input_validation.h"
-#include "libft.h"
-#include "parser.h"
+
+#include "stack.h"
 
 static int	valid_number(char **s)
 {

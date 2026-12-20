@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/13 23:45:00 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/20 13:14:24 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,26 +71,6 @@ static void	push_chunks(t_stack *a, t_stack *b, t_bench *st, int k)
 		}
 		else
 			rotate(a, "a", st);
-	}
-}
-
-void	add_rank(t_stack *a)
-{
-	t_node	*cur;
-	t_node	*other;
-
-	cur = a->bottom;
-	while (cur)
-	{
-		cur->rank = 0;
-		other = a->bottom;
-		while (other)
-		{
-			if (*(other->value) < *(cur->value))
-				cur->rank++;
-			other = other->next;
-		}
-		cur = cur->next;
 	}
 }
 

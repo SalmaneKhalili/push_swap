@@ -6,16 +6,36 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:52:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/18 13:19:10 by salmane          ###   ########.fr       */
+/*   Updated: 2026/12/20 13:08:15 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef STACK_H
 # define STACK_H
 
+# include "libft.h"
 # include "limits.h"
-# include "parser.h"
+# include "stdlib.h"
 
+typedef struct s_count
+{
+	int				flag_count;
+	int				int_count;
+}					t_count;
+
+typedef struct s_input
+{
+	char			**flags;
+	char			**digits;
+}					t_input;
+
+typedef struct s_flags
+{
+	int				simple;
+	int				medium;
+	int				complex;
+	int				bench;
+}					t_flags;
 typedef struct s_node
 {
 	struct s_node	*next;
@@ -47,6 +67,17 @@ typedef struct s_bench
 	char			*complexity;
 }					t_bench;
 
+int					valid_input(t_input *arg);
+int					ft_strcmp(char *s1, char *s2);
+int					ft_atoi(const char *nptr);
+int					is_sorted(char **nums);
+int					parser(t_input *input, int ac, char **av, t_count count);
+void				free_all(t_input *input);
+t_count				count_args(int ac, char **av);
+void				extract_flags(t_input *input, t_flags *flags);
+int					len_of(char **elems);
+int					ft_strcmp(char *s1, char *s2);
+void				add_rank(t_stack *a);
 int					init_stacks(t_stack *a, t_stack *b, t_input *input);
 void				free_stack(t_stack *stack);
 void				push(t_stack *prmry, t_stack *scdry, char *id,

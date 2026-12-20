@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:58:43 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/16 09:58:22 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/20 13:12:32 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "stack.h"
@@ -121,28 +121,4 @@ void	reverse_rotate(t_stack *stck, char *id, t_bench *stats)
 		stats->rrb++;
 	if (ft_strcmp(id, "rrr") != 0)
 		printf("rr%s\n", id);
-}
-
-void	r_reverse_rotate(t_stack *a, t_stack *b, t_bench *stats)
-{
-	reverse_rotate(a, "rrr", stats);
-	reverse_rotate(b, "rrr", stats);
-	stats->rrr++;
-	printf("rrr\n");
-}
-
-void	r_rotate(t_stack *a, t_stack *b, t_bench *stats)
-{
-	rotate(a, "rr", stats);
-	rotate(b, "rr", stats);
-	stats->rr++;
-	printf("rr\n");
-}
-
-void	s_swap(t_stack *a, t_stack *b, t_bench *stats)
-{
-	swap(a, "ss", stats);
-	swap(b, "ss", stats);
-	stats->ss++;
-	printf("ss\n");
 }
