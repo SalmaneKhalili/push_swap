@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:52:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/16 09:10:44 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:19:10 by salmane          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,13 @@
 
 # include "limits.h"
 # include "parser.h"
+
 typedef struct s_node
 {
 	struct s_node	*next;
 	struct s_node	*previous;
 	int				*value;
+	int				rank;
 }					t_node;
 typedef struct s_stack
 {
