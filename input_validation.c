@@ -35,6 +35,8 @@ static int	valid_number(char **s)
 				return (0);
 			j++;
 		}
+		if (ft_latoi(s[i]) > INT_MAX || ft_latoi(s[i]) < INT_MIN)
+			return (0);
 		i++;
 	}
 	return (1);
@@ -90,9 +92,9 @@ int	valid_input(t_input *arg)
 		return (-1);
 	if (arg->flags && check_flags(arg->flags) == -1)
 		return (-1);
-	if (is_dup(arg->digits) == -1)
-		return (-1);
 	if (!valid_number(arg->digits))
+		return (-1);	
+	if (is_dup(arg->digits) == -1)
 		return (-1);
 	if (is_sorted(arg->digits))
 		return (0);
