@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/21 18:25:52 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:30:07 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static void	print_disorder(double disorder)
 {
 	int	scaled;
 
-	scaled = (int)(disorder * 10000.0 + 0.5);
+	scaled = (int)(disorder * 10000.0);
 	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_putnbr_fd(scaled / 100, 2);
 	ft_putstr_fd(".", 2);
