@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/18 09:27:58 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/20 13:11:55 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,19 +28,17 @@ static void	put_count(char *label, int value)
 
 static void	print_counts(t_bench *stats)
 {
-	put_count("sa:	", stats->sa);
-	put_count("sb:	", stats->sb);
-	put_count("ss:	", stats->ss);
-	put_count("pa:	", stats->pa);
-	put_count("pb:	", stats->pb);
-	ft_putstr_fd("\n",1);
-	ft_putstr_fd("[bench] ",2);
-	put_count("ra:	", stats->ra);
-	put_count("rb:	", stats->rb);
-	put_count("rr:	", stats->rr);
-	put_count("rra:	", stats->rra);
-	put_count("rrb:	", stats->rrb);
-	put_count("rrr:	", stats->rrr);
+	put_count("sa=", stats->sa);
+	put_count("sb=", stats->sb);
+	put_count("ss=", stats->ss);
+	put_count("pa=", stats->pa);
+	put_count("pb=", stats->pb);
+	put_count("ra=", stats->ra);
+	put_count("rb=", stats->rb);
+	put_count("rr=", stats->rr);
+	put_count("rra=", stats->rra);
+	put_count("rrb=", stats->rrb);
+	put_count("rrr=", stats->rrr);
 	ft_putstr_fd("\n", 2);
 }
 

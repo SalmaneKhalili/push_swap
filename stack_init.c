@@ -6,12 +6,11 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:05:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/17 15:43:44 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/20 13:04:02 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "stack.h"
-#include <stdlib.h>
 
 static t_node	*add_node(t_stack *stack)
 {
@@ -23,6 +22,7 @@ static t_node	*add_node(t_stack *stack)
 	node->next = NULL;
 	node->previous = NULL;
 	node->value = NULL;
+	node->rank = 0;
 	if (!stack->bottom)
 		stack->bottom = node;
 	else

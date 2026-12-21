@@ -1,17 +1,15 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_swap.c                                       :+:      :+:    :+:   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:04:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/13 23:45:00 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/20 13:08:03 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "input_validation.h"
-#include "parser.h"
 #include "stack.h"
 
 static void	solve(t_stack *a, t_stack *b, t_flags *flags, t_bench *stats)

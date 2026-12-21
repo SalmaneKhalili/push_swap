@@ -3,144 +3,86 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: brancari <brancari@student.1337.ma>		+#+  +:+       +#+        */
+/*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/13 23:45:00 by brancari          #+#    #+#             */
-/*   Updated: 2026/12/19 12:00:00 by brancari         ###   ########.fr       */
+/*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
+/*   Updated: 2026/12/20 13:14:24 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
 #include "stack.h"
 
-static int	set_ranks(t_stack *a)
+static int	ft_isqrt(int n)
 {
-	int		*ranks;
-	t_node	*x;
-	t_node	*y;
-	int		i;
+	int	r;
+
+	r = 0;
+	while ((r + 1) * (r + 1) <= n)
+		r++;
+	return (r);
+}
+
+static int	how_far_from_top(t_stack *s, int target)
+{
+	t_node	*curr;
 	int		count;
 
-	ranks = malloc(sizeof(int) * a->size);
-	if (!ranks)
-		return (-1);
-	i = 0;
-	x = a->top;
-	while (x)
+	curr = s->top;
+	count = 0;
+	while (curr->rank != target)
 	{
-		count = 0;
-		y = a->top;
-		while (y)
-		{
-			if (*(y->value) < *(x->value))
-				count++;
-			y = y->previous;
-		}
-		ranks[i++] = count;
-		x = x->previous;
+		curr = curr->previous;
+		count++;
 	}
-	i = 0;
-	x = a->top;
-	while (x)
-	{
-		*(x->value) = ranks[i++];
-		x = x->previous;
-	}
-	free(ranks);
-	return (0);
+	return (count);
 }
 
-static int	find_pos(t_stack *s, int lo, int hi)
+static void	bring_to_top(t_stack *s, char *name, int dist, t_bench *st)
 {
-	t_node	*node;
-	int		pos;
-	int		best_pos;
-	int		best_cost;
-	int		cost;
+	int	i;
 
-	node = s->top;
-	pos = 0;
-	best_pos = -1;
-	best_cost = s->size + 1;
-	while (node)
-	{
-		cost = pos;
-		if (s->size - pos < cost)
-			cost = s->size - pos;
-		if (*(node->value) >= lo && *(node->value) < hi && cost < best_cost)
-		{
-			best_cost = cost;
-			best_pos = pos;
-		}
-		pos++;
-		node = node->previous;
-	}
-	return (best_pos);
-}
-
-static void	move_to_top(t_stack *s, int pos, char *name, t_bench *stats)
-{
-	if (pos <= s->size / 2)
-	{
-		while (pos-- > 0)
-			rotate(s, name, stats);
-	}
+	i = 0;
+	if (dist <= s->size / 2)
+		while (i++ < dist)
+			rotate(s, name, st);
 	else
-	{
-		pos = s->size - pos;
-		while (pos-- > 0)
-			reverse_rotate(s, name, stats);
-	}
+		while (i++ < s->size - dist)
+			reverse_rotate(s, name, st);
 }
 
-static void	push_chunks_to_b(t_stack *a, t_stack *b, t_bench *stats)
+static void	push_chunks(t_stack *a, t_stack *b, t_bench *st, int k)
 {
-	int	n;
-	int	chunk;
-	int	lo;
-	int	hi;
-	int	k;
+	int	i;
 
-	n = a->size;
-	chunk = 1;
-	while (chunk * chunk < n)
-		chunk++;
-	lo = 0;
-	while (lo < n)
+	i = 0;
+	while (a->size > 0)
 	{
-		hi = lo + chunk;
-		if (hi > n)
-			hi = n;
-		k = lo;
-		while (k < hi)
+		if (a->top->rank <= i)
 		{
-			move_to_top(a, find_pos(a, lo, hi), "a", stats);
-			push(a, b, "b", stats);
-			k++;
+			push(a, b, "b", st);
+			if (b->size > 1)
+				rotate(b, "b", st);
+			i++;
 		}
-		lo = hi;
+		else if (a->top->rank <= i + k)
+		{
+			push(a, b, "b", st);
+			i++;
+		}
+		else
+			rotate(a, "a", st);
 	}
 }
 
 void	medium_sort(t_stack *a, t_stack *b, t_bench *stats)
 {
-	int	target;
-
-	if (!a || a->size <= 1)
-		return ;
-	if (set_ranks(a) < 0)
-		return ;
-	push_chunks_to_b(a, b, stats);
-	target = b->size - 1;
-	while (target >= 0)
+	add_rank(a);
+	push_chunks(a, b, stats, ft_isqrt(a->size) * 3 / 2 + 1);
+	while (b->size > 0)
 	{
-		move_to_top(b, find_pos(b, target, target + 1), "b", stats);
+		bring_to_top(b, "b", how_far_from_top(b, b->size - 1), stats);
 		push(b, a, "a", stats);
-		target--;
 	}
-	if (stats)
-	{
-		stats->name = "Medium";
-		stats->complexity = "O(n sqrt n)";
-	}
+	stats->name = "Medium";
+	stats->complexity = "O(n*sqrt(n))";
 }

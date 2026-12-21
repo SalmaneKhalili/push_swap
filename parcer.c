@@ -6,12 +6,11 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 13:46:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/09 11:46:43 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/20 13:10:51 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include "parser.h"
+#include "stack.h"
 #include <stdlib.h>
 
 static int	parse_arg(t_input *input, char *arg, int *idx_flag, int *idx_dig)
