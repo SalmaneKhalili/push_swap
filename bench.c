@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/18 09:27:58 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:25:52 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void	print_bench(t_bench *stats)
 	ft_putstr_fd(stats->name, 2);
 	ft_putstr_fd(" (", 2);
 	ft_putstr_fd(stats->complexity, 2);
-	ft_putstr_fd(")\n[bench] total ops: ", 2);
+	ft_putstr_fd(")\n[bench] total_ops: ", 2);
 	ft_putnbr_fd(bench_total(stats), 2);
 	ft_putstr_fd("\n[bench] ", 2);
 	print_counts(stats);
