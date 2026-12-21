@@ -13,7 +13,7 @@
 #ifndef STACK_H
 # define STACK_H
 
-# include "libft.h"
+# include "libft/libft.h"
 # include "limits.h"
 # include "stdlib.h"
 
@@ -70,7 +70,9 @@ typedef struct s_bench
 int					valid_input(t_input *arg);
 int					ft_strcmp(char *s1, char *s2);
 int					ft_atoi(const char *nptr);
+long				ft_latoi(const char *nptr);
 int					is_sorted(char **nums);
+int					is_dup(char **nums);
 int					parser(t_input *input, int ac, char **av, t_count count);
 void				free_all(t_input *input);
 t_count				count_args(int ac, char **av);

@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "stack.h"
-#include "stdio.h"
 
 int	how_far_from_top_min(t_stack *a)
 {

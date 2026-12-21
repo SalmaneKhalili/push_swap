@@ -33,8 +33,8 @@ static void	print_counts(t_bench *stats)
 	put_count("ss:	", stats->ss);
 	put_count("pa:	", stats->pa);
 	put_count("pb:	", stats->pb);
-	ft_putstr_fd("\n",1);
-	ft_putstr_fd("[bench] ",2);
+	ft_putstr_fd("\n", 1);
+	ft_putstr_fd("[bench] ", 2);
 	put_count("ra:	", stats->ra);
 	put_count("rb:	", stats->rb);
 	put_count("rr:	", stats->rr);

@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "stack.h"
-#include <stdio.h>
 
 static void	set_value(t_stack *stack, int *value, int rank)
 {
@@ -45,7 +44,7 @@ void	push(t_stack *prmry, t_stack *scdry, char *id, t_bench *stats)
 		stats->pa++;
 	else
 		stats->pb++;
-	printf("p%s\n", id);
+	ft_printf("p%s\n", id);
 }
 
 void	swap(t_stack *stck, char *id, t_bench *stats)
@@ -66,7 +65,7 @@ void	swap(t_stack *stck, char *id, t_bench *stats)
 	else if (ft_strcmp(id, "b") == 0)
 		stats->sb++;
 	if (ft_strcmp(id, "ss") != 0)
-		printf("s%s\n", id);
+		ft_printf("s%s\n", id);
 }
 
 void	rotate(t_stack *stck, char *id, t_bench *stats)
@@ -93,7 +92,7 @@ void	rotate(t_stack *stck, char *id, t_bench *stats)
 	else if (ft_strcmp(id, "b") == 0)
 		stats->rb++;
 	if (ft_strcmp(id, "rr") != 0)
-		printf("r%s\n", id);
+		ft_printf("r%s\n", id);
 }
 
 void	reverse_rotate(t_stack *stck, char *id, t_bench *stats)
@@ -120,5 +119,5 @@ void	reverse_rotate(t_stack *stck, char *id, t_bench *stats)
 	else if (ft_strcmp(id, "b") == 0)
 		stats->rrb++;
 	if (ft_strcmp(id, "rrr") != 0)
-		printf("rr%s\n", id);
+		ft_printf("rr%s\n", id);
 }

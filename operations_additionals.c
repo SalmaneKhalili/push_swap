@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "stack.h"
-#include <stdio.h>
 
 void	add_rank(t_stack *a)
 {
@@ -38,7 +37,7 @@ void	r_reverse_rotate(t_stack *a, t_stack *b, t_bench *stats)
 	reverse_rotate(a, "rrr", stats);
 	reverse_rotate(b, "rrr", stats);
 	stats->rrr++;
-	printf("rrr\n");
+	ft_printf("rrr\n");
 }
 
 void	r_rotate(t_stack *a, t_stack *b, t_bench *stats)
@@ -46,7 +45,7 @@ void	r_rotate(t_stack *a, t_stack *b, t_bench *stats)
 	rotate(a, "rr", stats);
 	rotate(b, "rr", stats);
 	stats->rr++;
-	printf("rr\n");
+	ft_printf("rr\n");
 }
 
 void	s_swap(t_stack *a, t_stack *b, t_bench *stats)
@@ -54,5 +53,5 @@ void	s_swap(t_stack *a, t_stack *b, t_bench *stats)
 	swap(a, "ss", stats);
 	swap(b, "ss", stats);
 	stats->ss++;
-	printf("ss\n");
+	ft_printf("ss\n");
 }
