@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:52:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/20 13:08:15 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/23 15:13:03 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,13 +40,12 @@ typedef struct s_node
 {
 	struct s_node	*next;
 	struct s_node	*previous;
-	int				*value;
+	int				value;
 	int				rank;
 }					t_node;
 typedef struct s_stack
 {
 	t_node			*top;
-	t_node			*bottom;
 	int				size;
 }					t_stack;
 typedef struct s_bench
@@ -62,11 +61,13 @@ typedef struct s_bench
 	int				rra;
 	int				rrb;
 	int				rrr;
-	double			disorder;
+	int				disorder;
 	char			*name;
 	char			*complexity;
 }					t_bench;
 
+void				three_sort(t_stack *a, t_bench *stats);
+int					is_ssorted(t_stack *a);
 int					valid_input(t_input *arg);
 int					ft_strcmp(char *s1, char *s2);
 int					ft_atoi(const char *nptr);
@@ -91,7 +92,9 @@ void				simple_sort(t_stack *a, t_stack *b, t_bench *stats);
 void				medium_sort(t_stack *a, t_stack *b, t_bench *stats);
 void				complex_sort(t_stack *a, t_stack *b, t_bench *stats);
 void				adaptive_sort(t_stack *a, t_stack *b, t_bench *stats);
-double				compute_disorder(t_stack *a);
+long				compute_disorder(t_stack *a);
 void				print_bench(t_bench *stats);
+int					how_far_from_top_min(t_stack *a);
+void				five_sort(t_stack *a, t_stack *b, t_bench *stats);
 
 #endif

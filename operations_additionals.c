@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 13:09:51 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/20 13:14:15 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/24 09:19:23 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,19 +16,25 @@ void	add_rank(t_stack *a)
 {
 	t_node	*cur;
 	t_node	*other;
+	int		i;
+	int		j;
 
-	cur = a->bottom;
-	while (cur)
+	cur = a->top;
+	i = 0;
+	while (i < a->size)
 	{
 		cur->rank = 0;
-		other = a->bottom;
-		while (other)
+		other = a->top;
+		j = 0;
+		while (j < a->size)
 		{
-			if (*(other->value) < *(cur->value))
+			if (other->value < cur->value)
 				cur->rank++;
 			other = other->next;
+			j++;
 		}
 		cur = cur->next;
+		i++;
 	}
 }
 
@@ -54,4 +60,17 @@ void	s_swap(t_stack *a, t_stack *b, t_bench *stats)
 	swap(b, "ss", stats);
 	stats->ss++;
 	ft_printf("ss\n");
+}
+
+void	reverse_rotate(t_stack *stck, char *id, t_bench *stats)
+{
+	if (stck->size < 2)
+		return ;
+	stck->top = stck->top->previous;
+	if (ft_strcmp(id, "a") == 0)
+		stats->rra++;
+	else if (ft_strcmp(id, "b") == 0)
+		stats->rrb++;
+	if (ft_strcmp(id, "rrr") != 0)
+		ft_printf("rr%s\n", id);
 }

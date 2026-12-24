@@ -6,37 +6,47 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/20 13:11:33 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/23 15:13:15 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "stack.h"
 
-/*
- * Counts inversions in stack order (top first). Walking next goes
- * bottom -> top, so j is above i: j before i in the stack.
- */
-double	compute_disorder(t_stack *a)
+/* Counts inversions in stack order, from top to bottom. */
+void	count_pairs(int size, t_node *curr, int *pairs, long *mistakes)
 {
-	t_node	*i;
-	t_node	*j;
-	int		mistakes;
-	int		pairs;
+	int		i;
+	int		j;
+	t_node	*next;
 
-	mistakes = 0;
-	pairs = 0;
-	i = a->bottom;
-	while (i)
+	i = 0;
+	j = 0;
+	while (i < size - 1)
 	{
-		j = i->next;
-		while (j)
+		j = i + 1;
+		next = curr->next;
+		while (j < size)
 		{
-			pairs++;
-			if (*(j->value) > *(i->value))
-				mistakes++;
-			j = j->next;
+			(*pairs) += 1;
+			if (curr->value > next->value)
+				*mistakes += 1;
+			next = next->next;
+			j++;
 		}
-		i = i->next;
+		curr = curr->next;
+		i++;
 	}
-	return ((double)mistakes / (double)pairs);
+}
+
+long	compute_disorder(t_stack *a)
+{
+	int		pairs;
+	long	mistakes;
+	t_node	*curr;
+
+	pairs = 0;
+	mistakes = 0;
+	curr = a->top->next;
+	count_pairs(a->size, curr, &pairs, &mistakes);
+	return ((mistakes * 10000) / pairs);
 }

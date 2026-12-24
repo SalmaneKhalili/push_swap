@@ -6,40 +6,53 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:58:43 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/20 13:12:32 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/24 09:19:27 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "stack.h"
 
-static void	set_value(t_stack *stack, int *value, int rank)
+static t_node	*pop(t_stack *stack)
 {
-	if (stack->size == 0)
+	t_node	*node;
+
+	node = stack->top;
+	if (!node)
+		return (NULL);
+	if (stack->size == 1)
+		stack->top = NULL;
+	else
 	{
-		stack->bottom = stack->top;
+		node->previous->next = node->next;
+		node->next->previous = node->previous;
+		stack->top = node->next;
+	}
+	stack->size--;
+	return (node);
+}
+
+static void	add_top(t_stack *stack, t_node *node)
+{
+	if (!stack->top)
+	{
+		node->next = node;
+		node->previous = node;
 	}
 	else
-		stack->top = stack->top->next;
-	stack->top->value = value;
-	stack->top->rank = rank;
+	{
+		node->next = stack->top;
+		node->previous = stack->top->previous;
+		stack->top->previous->next = node;
+		stack->top->previous = node;
+	}
+	stack->top = node;
 	stack->size++;
 }
 
 void	push(t_stack *prmry, t_stack *scdry, char *id, t_bench *stats)
 {
-	int	*tmp;
-	int	tmp_rank;
-
 	if (prmry->size == 0)
 		return ;
-	tmp = prmry->top->value;
-	tmp_rank = prmry->top->rank;
-	prmry->top->value = NULL;
-	prmry->size--;
-	if (prmry->size == 0)
-		prmry->bottom = prmry->top;
-	else
-		prmry->top = prmry->top->previous;
-	set_value(scdry, tmp, tmp_rank);
+	add_top(scdry, pop(prmry));
 	if (ft_strcmp(id, "a") == 0)
 		stats->pa++;
 	else
@@ -49,17 +62,15 @@ void	push(t_stack *prmry, t_stack *scdry, char *id, t_bench *stats)
 
 void	swap(t_stack *stck, char *id, t_bench *stats)
 {
-	int	*tmp;
-	int	tmp_rank;
+	t_node	*first;
+	t_node	*second;
 
 	if (stck->size < 2)
 		return ;
-	tmp = stck->top->value;
-	stck->top->value = stck->top->previous->value;
-	stck->top->previous->value = tmp;
-	tmp_rank = stck->top->rank;
-	stck->top->rank = stck->top->previous->rank;
-	stck->top->previous->rank = tmp_rank;
+	first = pop(stck);
+	second = pop(stck);
+	add_top(stck, first);
+	add_top(stck, second);
 	if (ft_strcmp(id, "a") == 0)
 		stats->sa++;
 	else if (ft_strcmp(id, "b") == 0)
@@ -70,54 +81,13 @@ void	swap(t_stack *stck, char *id, t_bench *stats)
 
 void	rotate(t_stack *stck, char *id, t_bench *stats)
 {
-	t_node	*tmp;
-	int		*tmp_val;
-	int		tmp_rank;
-
 	if (stck->size < 2)
 		return ;
-	tmp = stck->top;
-	while (tmp != stck->bottom)
-	{
-		tmp_val = tmp->value;
-		tmp->value = tmp->previous->value;
-		tmp->previous->value = tmp_val;
-		tmp_rank = tmp->rank;
-		tmp->rank = tmp->previous->rank;
-		tmp->previous->rank = tmp_rank;
-		tmp = tmp->previous;
-	}
+	stck->top = stck->top->next;
 	if (ft_strcmp(id, "a") == 0)
 		stats->ra++;
 	else if (ft_strcmp(id, "b") == 0)
 		stats->rb++;
 	if (ft_strcmp(id, "rr") != 0)
 		ft_printf("r%s\n", id);
-}
-
-void	reverse_rotate(t_stack *stck, char *id, t_bench *stats)
-{
-	int		*tmp_val;
-	int		tmp_rank;
-	t_node	*tmp;
-
-	if (stck->size < 2)
-		return ;
-	tmp = stck->bottom;
-	while (tmp != stck->top)
-	{
-		tmp_val = tmp->value;
-		tmp->value = tmp->next->value;
-		tmp->next->value = tmp_val;
-		tmp_rank = tmp->rank;
-		tmp->rank = tmp->next->rank;
-		tmp->next->rank = tmp_rank;
-		tmp = tmp->next;
-	}
-	if (ft_strcmp(id, "a") == 0)
-		stats->rra++;
-	else if (ft_strcmp(id, "b") == 0)
-		stats->rrb++;
-	if (ft_strcmp(id, "rrr") != 0)
-		ft_printf("rr%s\n", id);
 }
