@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:05:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/23 14:00:00 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/26 13:39:24 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,11 @@ int	init_stacks(t_stack *a, t_stack *b, t_input *input)
 	{
 		node = malloc(sizeof(t_node));
 		if (!node)
-			return (free_stack(a), free_stack(b), -1);
+		{
+			free_stack(a);
+			free_stack(b);
+			return (-1);
+		}
 		node->value = ft_atoi(input->digits[i]);
 		node->rank = 0;
 		add_top(a, node);
