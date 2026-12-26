@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/23 15:33:57 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:09:49 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,10 +71,10 @@ static void	sort(t_stack *a, t_stack *b, t_bench *stats)
 		i = 0;
 		if (distance_to_top > a->size - distance_to_top)
 			while (i++ < a->size - distance_to_top)
-				reverse_rotate(a, "a", stats);
+				reverse_rotate(a, b, "a", stats);
 		else
 			while (i++ < distance_to_top)
-				rotate(a, "a", stats);
+				rotate(a, b, "a", stats);
 		push(a, b, "b", stats);
 	}
 	while (b->size != 0)
@@ -85,12 +85,15 @@ static void	sort(t_stack *a, t_stack *b, t_bench *stats)
 
 void	simple_sort(t_stack *a, t_stack *b, t_bench *stats)
 {
-	if (a->size == 3)
-		three_sort(a, stats);
-	else if (a->size == 5)
-		five_sort(a, b, stats);
-	else
-		sort(a, b, stats);
+	if (!is_ssorted(a))
+	{
+		if (a->size == 3)
+			three_sort(a, b, stats);
+		else if (a->size == 5)
+			five_sort(a, b, stats);
+		else
+			sort(a, b, stats);
+	}
 	stats->name = "Simple";
 	stats->complexity = "O(n^2)";
 }

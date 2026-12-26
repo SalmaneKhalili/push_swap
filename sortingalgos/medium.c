@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/23 14:19:09 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/26 10:13:08 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,17 +37,19 @@ static int	how_far_from_top(t_stack *s, int target)
 	return (count);
 }
 
-static void	bring_to_top(t_stack *s, char *name, int dist, t_bench *st)
+static void	bring_to_top(t_stack *s, t_stack *b, char *name, t_bench *st)
 {
 	int	i;
+	int	dist;
 
+	dist = how_far_from_top(s, b->size -1);
 	i = 0;
 	if (dist <= s->size / 2)
 		while (i++ < dist)
-			rotate(s, name, st);
+			rotate(s, b, name, st);
 	else
 		while (i++ < s->size - dist)
-			reverse_rotate(s, name, st);
+			reverse_rotate(s, b, name, st);
 }
 
 static void	push_chunks(t_stack *a, t_stack *b, t_bench *st, int k)
@@ -61,7 +63,7 @@ static void	push_chunks(t_stack *a, t_stack *b, t_bench *st, int k)
 		{
 			push(a, b, "b", st);
 			if (b->size > 1)
-				rotate(b, "b", st);
+				rotate(b, a, "b", st);
 			i++;
 		}
 		else if (a->top->rank <= i + k)
@@ -70,26 +72,29 @@ static void	push_chunks(t_stack *a, t_stack *b, t_bench *st, int k)
 			i++;
 		}
 		else
-			rotate(a, "a", st);
+			rotate(a, b, "a", st);
 	}
 }
 
 void	medium_sort(t_stack *a, t_stack *b, t_bench *stats)
 {
-	if (a->size == 3)
-		three_sort(a, stats);
-	else if (a->size == 5)
+	if (!is_ssorted(a))
 	{
-		five_sort(a, b, stats);
-	}
-	else
-	{
-		add_rank(a);
-		push_chunks(a, b, stats, ft_isqrt(a->size) * 3 / 2 + 1);
-		while (b->size > 0)
+		if (a->size == 3)
+			three_sort(a, b, stats);
+		else if (a->size == 5)
 		{
-			bring_to_top(b, "b", how_far_from_top(b, b->size - 1), stats);
-			push(b, a, "a", stats);
+			five_sort(a, b, stats);
+		}
+		else
+		{
+			add_rank(a);
+			push_chunks(a, b, stats, ft_isqrt(a->size) * 3 / 2 + 1);
+			while (b->size > 0)
+			{
+				bring_to_top(b, a, "b", stats);
+				push(b, a, "a", stats);
+			}
 		}
 	}
 	stats->name = "Medium";

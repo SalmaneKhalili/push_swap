@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/22 17:48:46 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/26 10:13:26 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 
 void	adaptive_sort(t_stack *a, t_stack *b, t_bench *stats)
 {
-	if (stats->disorder < 0.2)
+	if (stats->disorder < 20 * 100)
 	{
 		simple_sort(a, b, stats);
 		stats->complexity = "O(n^2)";
 	}
-	else if (stats->disorder < 0.5)
+	else if (stats->disorder < 50 * 100)
 	{
 		medium_sort(a, b, stats);
 		stats->complexity = "O(n sqrt n)";

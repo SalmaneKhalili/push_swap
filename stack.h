@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:52:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/23 15:13:03 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/26 10:21:53 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,13 +66,12 @@ typedef struct s_bench
 	char			*complexity;
 }					t_bench;
 
-void				three_sort(t_stack *a, t_bench *stats);
+void				three_sort(t_stack *a, t_stack *b, t_bench *stats);
 int					is_ssorted(t_stack *a);
 int					valid_input(t_input *arg);
 int					ft_strcmp(char *s1, char *s2);
 int					ft_atoi(const char *nptr);
 long				ft_latoi(const char *nptr);
-int					is_sorted(char **nums);
 int					is_dup(char **nums);
 int					parser(t_input *input, int ac, char **av, t_count count);
 void				free_all(t_input *input);
@@ -85,9 +84,10 @@ int					init_stacks(t_stack *a, t_stack *b, t_input *input);
 void				free_stack(t_stack *stack);
 void				push(t_stack *prmry, t_stack *scdry, char *id,
 						t_bench *stats);
-void				swap(t_stack *stck, char *id, t_bench *stats);
-void				rotate(t_stack *stck, char *id, t_bench *stats);
-void				reverse_rotate(t_stack *stck, char *id, t_bench *stats);
+void				swap(t_stack *stck, t_stack *b, char *id, t_bench *stats);
+void				rotate(t_stack *stck, t_stack *b, char *id, t_bench *stats);
+void				reverse_rotate(t_stack *stck, t_stack *b, char *id,
+						t_bench *stats);
 void				simple_sort(t_stack *a, t_stack *b, t_bench *stats);
 void				medium_sort(t_stack *a, t_stack *b, t_bench *stats);
 void				complex_sort(t_stack *a, t_stack *b, t_bench *stats);
@@ -96,5 +96,8 @@ long				compute_disorder(t_stack *a);
 void				print_bench(t_bench *stats);
 int					how_far_from_top_min(t_stack *a);
 void				five_sort(t_stack *a, t_stack *b, t_bench *stats);
+int					ft_putcharfd(char c, int fd);
+int					ft_putstrfd(char *str, int fd);
+int					ft_putnbrfd(int nb, int fd);
 
 #endif

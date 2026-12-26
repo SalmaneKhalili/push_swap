@@ -6,7 +6,7 @@
 /*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:01:42 by brancari          #+#    #+#             */
-/*   Updated: 2026/12/21 17:43:23 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/25 16:37:43 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,5 @@ int	valid_input(t_input *arg)
 		return (-1);
 	if (is_dup(arg->digits) == -1)
 		return (-1);
-	if (is_sorted(arg->digits))
-		return (0);
 	return (2);
 }

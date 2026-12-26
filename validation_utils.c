@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:17:44 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/21 18:00:00 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:10:25 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,22 +37,6 @@ long	ft_latoi(const char *nptr)
 		nptr++;
 	}
 	return (result * sign);
-}
-
-int	is_sorted(char **nums)
-{
-	int	i;
-
-	if (!nums)
-		return (1);
-	i = 0;
-	while (nums[i] != NULL && nums[i + 1] != NULL)
-	{
-		if (ft_latoi(nums[i]) > ft_latoi(nums[i + 1]))
-			return (0);
-		i++;
-	}
-	return (1);
 }
 
 int	is_dup(char **nums)

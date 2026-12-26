@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 13:09:51 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/24 09:19:23 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/26 10:20:01 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,29 +40,47 @@ void	add_rank(t_stack *a)
 
 void	r_reverse_rotate(t_stack *a, t_stack *b, t_bench *stats)
 {
-	reverse_rotate(a, "rrr", stats);
-	reverse_rotate(b, "rrr", stats);
+	reverse_rotate(a, b, "rrr", stats);
+	reverse_rotate(b, b, "rrr", stats);
 	stats->rrr++;
-	ft_printf("rrr\n");
+	if (ft_printf("rrr\n") == -1)
+	{
+		ft_putstrfd("Error\n", 2);
+		free_stack(a);
+		free_stack(b);
+		exit(1);
+	}
 }
 
 void	r_rotate(t_stack *a, t_stack *b, t_bench *stats)
 {
-	rotate(a, "rr", stats);
-	rotate(b, "rr", stats);
+	rotate(a, b, "rr", stats);
+	rotate(b, b, "rr", stats);
 	stats->rr++;
-	ft_printf("rr\n");
+	if (ft_printf("rr\n") == -1)
+	{
+		ft_putstrfd("Error\n", 2);
+		free_stack(a);
+		free_stack(b);
+		exit(1);
+	}
 }
 
 void	s_swap(t_stack *a, t_stack *b, t_bench *stats)
 {
-	swap(a, "ss", stats);
-	swap(b, "ss", stats);
+	swap(a, b, "ss", stats);
+	swap(b, b, "ss", stats);
 	stats->ss++;
-	ft_printf("ss\n");
+	if (ft_printf("ss\n") == -1)
+	{
+		ft_putstrfd("Error\n", 2);
+		free_stack(a);
+		free_stack(b);
+		exit(1);
+	}
 }
 
-void	reverse_rotate(t_stack *stck, char *id, t_bench *stats)
+void	reverse_rotate(t_stack *stck, t_stack *b, char *id, t_bench *stats)
 {
 	if (stck->size < 2)
 		return ;
@@ -72,5 +90,13 @@ void	reverse_rotate(t_stack *stck, char *id, t_bench *stats)
 	else if (ft_strcmp(id, "b") == 0)
 		stats->rrb++;
 	if (ft_strcmp(id, "rrr") != 0)
-		ft_printf("rr%s\n", id);
+	{
+		if (ft_printf("rr%s\n", id) == -1)
+		{
+			ft_putstrfd("Error\n", 2);
+			free_stack(stck);
+			free_stack(b);
+			exit(1);
+		}
+	}
 }

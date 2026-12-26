@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 21:10:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/20 13:11:23 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/25 14:35:25 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,31 +45,31 @@ int	len_of(char **elems)
 		len++;
 	return (len);
 }
-
-int	ft_atoi(const char *nptr)
-{
-	int		sign;
-	long	res;
-	int		i;
-
-	i = 0;
-	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == ' ')
-		i++;
-	sign = 1;
-	if (nptr[i] == '-' || nptr[i] == '+')
-	{
-		if (nptr[i] == '-')
-			sign = -1;
-		i++;
-	}
-	res = 0;
-	while (nptr[i] >= '0' && nptr[i] <= '9')
-	{
-		res = res * 10 + nptr[i] - '0';
-		i++;
-	}
-	return (res * sign);
-}
+//
+// int	ft_atoi(const char *nptr)
+// {
+// 	int		sign;
+// 	long	res;
+// 	int		i;
+//
+// 	i = 0;
+// 	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == ' ')
+// 		i++;
+// 	sign = 1;
+// 	if (nptr[i] == '-' || nptr[i] == '+')
+// 	{
+// 		if (nptr[i] == '-')
+// 			sign = -1;
+// 		i++;
+// 	}
+// 	res = 0;
+// 	while (nptr[i] >= '0' && nptr[i] <= '9')
+// 	{
+// 		res = res * 10 + nptr[i] - '0';
+// 		i++;
+// 	}
+// 	return (res * sign);
+// }
 
 int	ft_strcmp(char *s1, char *s2)
 {

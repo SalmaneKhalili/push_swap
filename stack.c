@@ -6,9 +6,10 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:58:43 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/24 09:19:27 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/26 10:22:50 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "stack.h"
 
 static t_node	*pop(t_stack *stack)
@@ -57,10 +58,16 @@ void	push(t_stack *prmry, t_stack *scdry, char *id, t_bench *stats)
 		stats->pa++;
 	else
 		stats->pb++;
-	ft_printf("p%s\n", id);
+	if (ft_printf("p%s\n", id) == -1)
+	{
+		ft_putstrfd("Error\n", 2);
+		free_stack(prmry);
+		free_stack(scdry);
+		exit(1);
+	}
 }
 
-void	swap(t_stack *stck, char *id, t_bench *stats)
+void	swap(t_stack *stck, t_stack *scdry, char *id, t_bench *stats)
 {
 	t_node	*first;
 	t_node	*second;
@@ -76,10 +83,18 @@ void	swap(t_stack *stck, char *id, t_bench *stats)
 	else if (ft_strcmp(id, "b") == 0)
 		stats->sb++;
 	if (ft_strcmp(id, "ss") != 0)
-		ft_printf("s%s\n", id);
+	{
+		if (ft_printf("s%s\n", id) == -1)
+		{
+			ft_putstrfd("Error\n", 2);
+			free_stack(stck);
+			free_stack(scdry);
+			exit(1);
+		}
+	}
 }
 
-void	rotate(t_stack *stck, char *id, t_bench *stats)
+void	rotate(t_stack *stck, t_stack *scdry, char *id, t_bench *stats)
 {
 	if (stck->size < 2)
 		return ;
@@ -89,5 +104,13 @@ void	rotate(t_stack *stck, char *id, t_bench *stats)
 	else if (ft_strcmp(id, "b") == 0)
 		stats->rb++;
 	if (ft_strcmp(id, "rr") != 0)
-		ft_printf("r%s\n", id);
+	{
+		if (ft_printf("r%s\n", id) == -1)
+		{
+			ft_putstrfd("Error\n", 2);
+			free_stack(stck);
+			free_stack(scdry);
+			exit(1);
+		}
+	}
 }

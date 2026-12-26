@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:04:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/22 10:43:35 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/25 16:35:35 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,48 +42,41 @@ static int	run(t_input *input)
 		return (1);
 	}
 	stats = (t_bench){0};
+	free_all(input);
 	solve(&a, &b, &flags, &stats);
 	free_stack(&a);
 	free_stack(&b);
 	return (0);
 }
-
-void	init_stats(t_bench *stats)
-{
-	stats->name = "Simple";
-	stats->complexity = "O(n^2)";
-	stats->disorder = 0.0;
-	stats->pa = 0;
-	stats->pb = 0;
-	stats->sa = 0;
-	stats->sb = 0;
-	stats->ss = 0;
-	stats->ra = 0;
-	stats->rb = 0;
-	stats->rr = 0;
-	stats->rra = 0;
-	stats->rrb = 0;
-	stats->rrr = 0;
-}
+//
+// void	init_stats(t_bench *stats)
+// {
+// 	stats->name = "Simple";
+// 	stats->complexity = "O(n^2)";
+// 	stats->disorder = 0.0;
+// 	stats->pa = 0;
+// 	stats->pb = 0;
+// 	stats->sa = 0;
+// 	stats->sb = 0;
+// 	stats->ss = 0;
+// 	stats->ra = 0;
+// 	stats->rb = 0;
+// 	stats->rr = 0;
+// 	stats->rra = 0;
+// 	stats->rrb = 0;
+// 	stats->rrr = 0;
+// }
 
 int	main(int ac, char **av)
 {
 	t_input	input;
 	int		status;
-	t_bench	stats;
 
 	if (ac < 2)
 		return (0);
 	if (parser(&input, ac, av, count_args(ac, av)) == -1)
 		return (1);
 	status = valid_input(&input);
-	if (status == 0)
-	{
-		free_all(&input);
-		init_stats(&stats);
-		print_bench(&stats);
-		return (0);
-	}
 	if (status == -1)
 	{
 		ft_putstr_fd("Error\n", 2);
@@ -91,6 +84,5 @@ int	main(int ac, char **av)
 	}
 	else
 		status = run(&input);
-	free_all(&input);
 	return (status);
 }

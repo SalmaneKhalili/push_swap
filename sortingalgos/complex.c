@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/23 14:16:41 by salkhali         ###   ########.fr       */
+/*   Updated: 2026/12/25 16:55:52 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../stack.h"
@@ -40,7 +40,7 @@ static void	radix_sort(t_stack *a, t_stack *b, t_bench *stats)
 			if (((a->top->rank >> i) & 1) == 0)
 				push(a, b, "b", stats);
 			else
-				rotate(a, "a", stats);
+				rotate(a, b, "a", stats);
 		}
 		while (b->size > 0)
 			push(b, a, "a", stats);
@@ -50,12 +50,15 @@ static void	radix_sort(t_stack *a, t_stack *b, t_bench *stats)
 
 void	complex_sort(t_stack *a, t_stack *b, t_bench *stats)
 {
-	if (a->size == 3)
-		three_sort(a, stats);
-	else if (a->size == 5)
-		five_sort(a, b, stats);
-	else
-		radix_sort(a, b, stats);
+	if (!is_ssorted(a))
+	{
+		if (a->size == 3)
+			three_sort(a, b, stats);
+		else if (a->size == 5)
+			five_sort(a, b, stats);
+		else
+			radix_sort(a, b, stats);
+	}
 	stats->name = "Complex";
 	stats->complexity = "O(n log n)";
 }
