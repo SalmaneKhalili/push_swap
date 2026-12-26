@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/25 14:39:49 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/26 16:17:09 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ long	compute_disorder(t_stack *a)
 	long	mistakes;
 	t_node	*curr;
 
+	if (!a || !a->top || a->size <= 1)
+		return (0);
 	pairs = 0;
 	mistakes = 0;
 	curr = a->top;
