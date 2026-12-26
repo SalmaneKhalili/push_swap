@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:04:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/25 16:35:35 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:25:30 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,7 @@ int	main(int ac, char **av)
 	if (status == -1)
 	{
 		ft_putstr_fd("Error\n", 2);
+		free_all(&input);
 		status = 1;
 	}
 	else
