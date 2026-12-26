@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:04:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/26 11:25:30 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/26 15:07:55 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ int	main(int ac, char **av)
 	t_input	input;
 	int		status;
 
-	if (ac < 2)
+	if (ac <= 2)
 		return (0);
 	if (parser(&input, ac, av, count_args(ac, av)) == -1)
 		return (1);

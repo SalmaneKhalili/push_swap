@@ -1,4 +1,4 @@
-TARGET = push_swap
+NAME = push_swap
 CFLAGS = -Wall -Wextra -Werror
 CC = cc
 ALGOS = ./sortingalgos/adaptive.c ./sortingalgos/butterfly.c \
@@ -11,10 +11,10 @@ CFILES = bench.c bench_helpers.c \
          operations_additionals.c parcer.c push_swap.c \
          stack.c stack_init.c validation_utils.c
 
-all: $(TARGET)
+all: $(NAME)
 
-$(TARGET): $(LIBFT)
-	$(CC) $(CFLAGS) $(ALGOS) $(CFILES) $(LIBFT) -o $(TARGET)
+$(NAME): $(LIBFT)
+	$(CC) $(CFLAGS) $(ALGOS) $(CFILES) $(LIBFT) -o $(NAME)
 
 $(LIBFT):
 	make -C $(LIBFT_DIR)
@@ -23,7 +23,7 @@ clean:
 	make -C $(LIBFT_DIR) clean
 
 fclean: clean
-	rm -f $(TARGET)
+	rm -f $(NAME)
 	rm -f $(LIBFT)
 
 re: fclean all
