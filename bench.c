@@ -39,6 +39,7 @@ static void	print_counts(t_bench *stats)
 	put_count("rb:	", stats->rb);
 	put_count("rr:	", stats->rr);
 	put_count("rra:	", stats->rra);
+	put_count("rrb:	", stats->rrb);
 	put_count("rrr:	", stats->rrr);
 }
 
