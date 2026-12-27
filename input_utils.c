@@ -12,10 +12,6 @@
 
 #include "stack.h"
 
-/*
- * Reads the parsed flags and turns the ones that are present into
- * bitflags inside the t_flags struct.
- */
 void	extract_flags(t_input *input, t_flags *flags)
 {
 	int	i;
@@ -35,7 +31,6 @@ void	extract_flags(t_input *input, t_flags *flags)
 	}
 }
 
-/* Counts the elements of a NULL-terminated array of strings. */
 int	len_of(char **elems)
 {
 	int	len;
@@ -45,31 +40,6 @@ int	len_of(char **elems)
 		len++;
 	return (len);
 }
-//
-// int	ft_atoi(const char *nptr)
-// {
-// 	int		sign;
-// 	long	res;
-// 	int		i;
-//
-// 	i = 0;
-// 	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == ' ')
-// 		i++;
-// 	sign = 1;
-// 	if (nptr[i] == '-' || nptr[i] == '+')
-// 	{
-// 		if (nptr[i] == '-')
-// 			sign = -1;
-// 		i++;
-// 	}
-// 	res = 0;
-// 	while (nptr[i] >= '0' && nptr[i] <= '9')
-// 	{
-// 		res = res * 10 + nptr[i] - '0';
-// 		i++;
-// 	}
-// 	return (res * sign);
-// }
 
 int	ft_strcmp(char *s1, char *s2)
 {
@@ -81,7 +51,6 @@ int	ft_strcmp(char *s1, char *s2)
 	return (s1[i] - s2[i]);
 }
 
-/* Frees both parsed arrays and resets them so input can't be freed twice. */
 void	free_all(t_input *input)
 {
 	int	i;

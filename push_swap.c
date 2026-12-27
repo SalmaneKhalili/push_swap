@@ -48,31 +48,13 @@ static int	run(t_input *input)
 	free_stack(&b);
 	return (0);
 }
-//
-// void	init_stats(t_bench *stats)
-// {
-// 	stats->name = "Simple";
-// 	stats->complexity = "O(n^2)";
-// 	stats->disorder = 0.0;
-// 	stats->pa = 0;
-// 	stats->pb = 0;
-// 	stats->sa = 0;
-// 	stats->sb = 0;
-// 	stats->ss = 0;
-// 	stats->ra = 0;
-// 	stats->rb = 0;
-// 	stats->rr = 0;
-// 	stats->rra = 0;
-// 	stats->rrb = 0;
-// 	stats->rrr = 0;
-// }
 
 int	main(int ac, char **av)
 {
 	t_input	input;
 	int		status;
 
-	if (ac <= 2)
+	if (ac < 2)
 		return (0);
 	if (parser(&input, ac, av, count_args(ac, av)) == -1)
 		return (1);
