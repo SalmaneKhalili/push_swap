@@ -42,7 +42,7 @@ static void	bring_to_top(t_stack *s, t_stack *b, char *name, t_bench *st)
 	int	i;
 	int	dist;
 
-	dist = how_far_from_top(s, b->size -1);
+	dist = how_far_from_top(s, s->size -1);
 	i = 0;
 	if (dist <= s->size / 2)
 		while (i++ < dist)
