@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:52:38 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/26 10:21:53 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/29 10:11:54 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ typedef struct s_flags
 	int				medium;
 	int				complex;
 	int				bench;
+	int				has_flag;
 }					t_flags;
 typedef struct s_node
 {
@@ -99,5 +100,9 @@ void				five_sort(t_stack *a, t_stack *b, t_bench *stats);
 int					ft_putcharfd(char c, int fd);
 int					ft_putstrfd(char *str, int fd);
 int					ft_putnbrfd(int nb, int fd);
-
+void				s_swap(t_stack *a, t_stack *b, t_bench *stats);
+void				r_reverse_rotate(t_stack *a, t_stack *b, t_bench *stats);
+void				r_rotate(t_stack *a, t_stack *b, t_bench *stats);
+void				reverse_rotate(t_stack *stck, t_stack *b, char *id,
+						t_bench *stats);
 #endif

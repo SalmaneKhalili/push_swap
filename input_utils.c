@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 21:10:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/25 14:35:25 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/29 09:35:40 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ void	extract_flags(t_input *input, t_flags *flags)
 			flags->complex = 1;
 		i++;
 	}
+	if (i != 0)
+		flags->has_flag = 1;
 }
 
 int	len_of(char **elems)
