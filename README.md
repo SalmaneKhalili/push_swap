@@ -132,6 +132,3 @@ All three main strategies (`simple_sort`, `medium_sort`, and `complex_sort`) che
 - Standard references on **circular doubly linked lists**, **inversion count** (disorder metrics), and **chunk-based sorting**
 
 ### AI Usage
-
-- **Documentation:** AI was used to organize and draft this `README.md` in clear English based on the repository's source files and project history.
-- **Development:** Document any AI tools used during coding, debugging, or testing here.
