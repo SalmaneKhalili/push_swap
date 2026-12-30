@@ -6,7 +6,7 @@
 /*   By: salkhali <salkhali@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:45:00 by salkhali          #+#    #+#             */
-/*   Updated: 2026/12/25 16:55:52 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/30 17:27:13 by salkhali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../stack.h"
@@ -29,21 +29,38 @@ static void	radix_sort(t_stack *a, t_stack *b, t_bench *stats)
 	int	j;
 
 	add_rank(a);
-	size = a->size;
-	bits = max_bits(size);
+	bits = max_bits(a->size);
 	i = 0;
 	while (i < bits)
 	{
+		size = a->size;
 		j = 0;
-		while (j++ < size)
+		while (j < size)
 		{
 			if (((a->top->rank >> i) & 1) == 0)
 				push(a, b, "b", stats);
 			else
 				rotate(a, b, "a", stats);
+			j++;
 		}
-		while (b->size > 0)
-			push(b, a, "a", stats);
+		if (i + 1 < bits)
+		{
+			size = b->size;
+			j = 0;
+			while (j < size)
+			{
+				if (((b->top->rank >> (i + 1)) & 1) == 0)
+					rotate(b, a, "b", stats);
+				else
+					push(b, a, "a", stats);
+				j++;
+			}
+		}
+		else
+		{
+			while (b->size > 0)
+				push(b, a, "a", stats);
+		}
 		i++;
 	}
 }
