@@ -18,6 +18,7 @@ SHARED_CFILES = input_utils.c input_validation.c validation_utils.c \
                 parcer.c stack_init.c
 
 OBJS = $(CFILES:.c=.o)
+ALGO_OBJS = $(ALGOS:.c=.o)
 BONUS_OBJS = $(BONUS_CFILES:.c=.o)
 SHARED_OBJS = $(SHARED_CFILES:.c=.o)
 
@@ -26,15 +27,15 @@ SHARED_OBJS = $(SHARED_CFILES:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(LIBFT) $(OBJS)
-	$(CC) $(CFLAGS) $(ALGOS) $(OBJS) $(LIBFT) -o $(NAME)
+$(NAME): $(LIBFT) $(OBJS) $(ALGO_OBJS)
+	$(CC) $(CFLAGS) $(ALGO_OBJS) $(OBJS) $(LIBFT) -o $(NAME)
 
 $(LIBFT):
 	make -C $(LIBFT_DIR)
 
 clean:
 	make -C $(LIBFT_DIR) clean
-	$(RM) $(OBJS) $(BONUS_OBJS)
+	$(RM) $(OBJS) $(BONUS_OBJS) $(ALGO_OBJS)
 
 fclean: clean
 	$(RM) $(NAME) $(LIBFT) $(BONUS_NAME)
