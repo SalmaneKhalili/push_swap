@@ -133,4 +133,11 @@ All three main strategies (`simple_sort`, `medium_sort`, and `complex_sort`) che
 - *Introduction to Algorithms* (CLRS) — Selection sort, Radix sort, and asymptotic complexity analysis
 - Standard references on **circular doubly linked lists**, **inversion count** (disorder metrics), and **chunk-based sorting**
 
+## Contributions
+
+- salkhali: Parser, Checker, Medium sorting algorithm, Stack operations, Data-structure implementation. 
+- brancari: Validation, simple, butterfly, and complex sorting algorithms, Stack operations, Benchmarking.
+- Collaborative efforts: Simple, Complex, and butterfly sorting algorithms, benchmarking, Error handling.
+
 ### AI Usage
+AI was used for research on implementations, resources, and help with optimizing code further.
