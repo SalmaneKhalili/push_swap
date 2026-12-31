@@ -4,6 +4,8 @@
 
 ## Description
 
+![High-Level Overview of our Push_Swap implementation](assets/message.svg)
+
 `push_swap` is a C sorting project written using two circular doubly linked list stacks, **Stack A** and **Stack B**. The goal of the project is to sort a sequence of integers passed as command-line arguments in ascending order inside Stack A using a limited set of stack operations:
 
 - **Swap:** `sa`, `sb`, `ss`
