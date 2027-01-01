@@ -49,3 +49,4 @@ $(BONUS_NAME) : $(LIBFT) $(BONUS_OBJS) $(SHARED_OBJS)
 re: fclean all
 
 .PHONY: all clean fclean re bonus
+.SECONDARY: $(OBJS) $(ALGO_OBJS) $(BONUS_OBJS) $(SHARED_OBJS)
